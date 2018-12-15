@@ -10,9 +10,9 @@ The mist effect is 2D contour grid moving around the screen.
 
 The contour grid has an infinitely repeating pattern of dilation and contraction points. Each pixel in the contour has a dilation value regarding its distance to its nearest dilation and contraction points. The highest amount of distortion is visible at dilation points while there is no distortion at the contracted points.
 
-### Dilation point:
+### pixels:
 
-Multiple instances of the same pixel are being scattered around the dilation points.
+Multiple instances of the same pixel are being scattered around each pixel. In dilation points, the distance is at this max. In contraction points, the distance is zero.
 
 `Vector3 VisualEffects.NoiseScale` holds the configuration of this effect:
 
