@@ -30,10 +30,13 @@ Multiple instances of the same pixel are being scattered around the dilation poi
 
 ### Dilation in shader:
 
-method getColor has this piece of code:
+mist effect is returned by `getColor` method which has this piece of code:
+
 `return _Mist * ((v1 + v2 + v3 + v4 + v5) / 5) + (1 - _Mist) * v1;`
-where _Mist is either 0 or 1.
 
-You can make is so that _Mist holds values between 0 and 1 to make it weighted.
+* The term `(v1 + v2 + v3 + v4 + v5) / 5` is the average of all the dilated instances
+* v1 is the main pixel
+* `_Mist` is an external parameter currently equals to either 0 or 1.
 
-For example while `_Mist = 0.1`, the mist effect is almost invisible. And while `_Mist = 0.3` the mist is a bit stronger.
+
+*You can make it so that `_Mist` can hold values between 0 and 1. For example, if `_Mist = 0.01`, the mist effect is almost invisible. While `_Mist = 0.3` the mist is a bit stronger.*
